@@ -1,69 +1,75 @@
-# Prerequisites
-*.d
+#include <iostream>
+using namespace std;
 
-# Compiled Object files
-*.slo
-*.lo
-*.o
-*.obj
+int main() {
 
-# Precompiled Headers
-*.gch
-*.pch
+    char devam;
 
-# Linker files
-*.ilk
+    do {
 
-# Debugger Files
-*.pdb
+        double sayi1;
+        cout << "1. sayiyi gir: ";
+        cin >> sayi1;
 
-# Compiled Dynamic libraries
-*.so
-*.dylib
-*.dll
-*.so.*
+        char islem;
+        cout << "Islemi gir (+, - , * , / ): ";
+        cin >> islem;
 
+        double sayi2;
+        cout << "2. sayiyi gir: ";
+        cin >> sayi2;
 
-# Fortran module files
-*.mod
-*.smod
+        double sonuc;
+        bool hataVarMi = false;
 
-# Compiled Static libraries
-*.lai
-*.la
-*.a
-*.lib
+        switch (islem) {
+            case '+':
+                sonuc = sayi1 + sayi2;
+                break;
+            case '-':
+                sonuc = sayi1 - sayi2;
+                break;
+            case '*':
+                sonuc = sayi1 * sayi2;
+                break;
+            case '/':
+                if (sayi2 == 0) {
+                    cout << "Hata: 0'a bolme yapilamaz!" << endl;
+                    hataVarMi = true;
+                } else {
+                    sonuc = sayi1 / sayi2;
+                }
+                break;
+            default:
+                cout << "Gecersiz islem!" << endl;
+                hataVarMi = true;
+        }
 
-# Executables
-*.exe
-*.out
-*.app
+        if (!hataVarMi) {
+            cout << "Sonuc: " << sonuc << endl;
+        }
 
-# Build directories
-build/
-Build/
-build-*/
+        cout << "Devam etmek istiyor musunuz? (E/H): ";
+        cin >> devam;
 
-# CMake generated files
-CMakeFiles/
-CMakeCache.txt
-cmake_install.cmake
-Makefile
-install_manifest.txt
-compile_commands.json
+        switch (devam) {
+            case 'E':
+            case 'e':
+                cout << "Yeni islem baslatiliyor." << endl;
+                break;
 
-# Temporary files
-*.tmp
-*.log
-*.bak
-*.swp
+            case 'H':
+            case 'h':
+                cout << "Program sonlandi." << endl;
+                break;
 
-# vcpkg
-vcpkg_installed/
+            default:
+                cout << "Gecersiz secim! Program sonlandiriliyor." << endl;
+                devam = 'H';
+        }
 
-# debug information files
-*.dwo
+    } while (devam == 'E' || devam == 'e');
 
-# test output & cache
-Testing/
-.cache/
+    return 0;
+}
+
